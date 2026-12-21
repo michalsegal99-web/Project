@@ -1,19 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { apiRequest } from '../services/api';
+import styles from '../styles/demoStyles';
 
-// דף hello — מבקש מהשרת את /api/hello/{name} ומציג את התשובה
-function Hello({ user, serverUrl, styles }) {
+// דף hello: מבקש מהשרת את /api/hello/{name} ומציג את התשובה
+function HelloPage({ user }) {
   const [hello, setHello] = useState(null);
   const [error, setError] = useState('');
 
   // רץ בכל פעם ש-user משתנה
   useEffect(() => {
     if (!user) return;
-    fetch(`${serverUrl}/api/hello/${encodeURIComponent(user)}`)
-      .then(res => res.json())
-      .then(data => setHello(data))
-      .catch(() => setError('לא ניתן להתחבר לשרת'));
-  }, [user, serverUrl]);
+    apiRequest(`/api/hello/${encodeURIComponent(user)}`)
+      .then((data) => setHello(data))
+      .catch((err) => setError(err.message));
+  }, [user]);
 
   return (
     <div style={styles.container}>
@@ -28,7 +29,7 @@ function Hello({ user, serverUrl, styles }) {
           </p>
         )}
 
-        <Link to="/" style={{ textAlign: 'center', color: '#4f46e5' }}>
+        <Link to="/" style={styles.link}>
           חזרה לדף הבית
         </Link>
       </div>
@@ -36,4 +37,4 @@ function Hello({ user, serverUrl, styles }) {
   );
 }
 
-export default Hello;
+export default HelloPage;
