@@ -7,8 +7,12 @@ function WelcomePage({ user, onLogout }) {
   return (
     <div style={styles.container}>
       <div style={styles.card}>
-        <h1 style={styles.title}>✅ ברוך הבא!</h1>
-        <p style={{ textAlign: 'center', color: '#555' }}>{user}</p>
+        <h1 className="wave-underline" style={styles.title}>
+          ✅ ברוך הבא!
+        </h1>
+        <div style={styles.tagWrapper}>
+          <span style={styles.tag}>{user}</span>
+        </div>
         <Link to="/hello" style={styles.link}>
           לדף hello
         </Link>

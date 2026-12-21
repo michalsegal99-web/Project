@@ -19,7 +19,9 @@ function HelloPage({ user }) {
   return (
     <div style={styles.container}>
       <div style={styles.card}>
-        <h1 style={styles.title}>👋 Hello</h1>
+        <h1 className="wave-underline" style={styles.title}>
+          👋 Hello
+        </h1>
 
         {!user && <p style={{ textAlign: 'center' }}>צריך להתחבר קודם</p>}
         {error && <p style={{ textAlign: 'center', color: 'red' }}>{error}</p>}
