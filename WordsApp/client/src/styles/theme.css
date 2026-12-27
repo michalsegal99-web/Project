@@ -1,0 +1,129 @@
+/*
+ * הנחיות העיצוב של SpeechCare AI: "מחברת של קלינאית".
+ * תיעוד מלא: WordsApp/docs/design-guidelines.md
+ *
+ * נקודות שבירה (לתיעוד בלבד, אי אפשר להשתמש במשתני CSS בתוך media queries):
+ *   480px  - טלפון
+ *   768px  - טאבלט
+ *   1024px - מחשב
+ */
+
+:root {
+  /* ===== צבעים ===== */
+  --color-paper: #fbf7f0; /* רקע הדף */
+  --color-surface: #ffffff; /* כרטיסים */
+  --color-ink: #1e2a32; /* טקסט ראשי */
+  --color-ink-muted: #5b6770; /* טקסט משני */
+  --color-line: #e6ddcf; /* גבולות וקווי הפרדה */
+  --color-line-strong: #d9cfbf; /* גבול של שדות קלט */
+  --color-primary: #0e6b63; /* ירוק פטרול: פעולות רגילות */
+  --color-primary-hover: #0c5e57;
+  --color-primary-ledge: #0a524c; /* ה"מדף" שבתחתית הכפתור */
+  --color-primary-soft: #e2f0ec; /* נקודות רקע המחברת, רקעים עדינים */
+  --color-accent: #c8502e; /* אדמה כתומה: הפעולה המרכזית במסך בלבד */
+  --color-accent-hover: #b54728;
+  --color-accent-ledge: #8f3820;
+  --color-accent-soft: #fbe6dd; /* רקע עדין בגוון אדמה */
+  --color-celebrate: #f2b23a; /* חרדל: נקודות, הצלחות בתרגול, פוקוס */
+  --color-celebrate-soft: #fcefd3;
+  --color-celebrate-ink: #7a5300;
+  --color-success: #2f7d46;
+  --color-success-soft: #e6f2e9;
+  --color-error: #b3261e;
+  --color-error-soft: #fbe9e7;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fcefd3;
+  --color-on-dark: #ffffff; /* טקסט על רקע primary, accent, success או error */
+
+  /* ===== טיפוגרפיה ===== */
+  --font-heading: 'Secular One', 'Rubik', Arial, sans-serif; /* לכותרות בלבד. משקל 400 בלבד */
+  --font-body: 'Rubik', Arial, sans-serif; /* משקלים 400, 500, 700 */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --leading-body: 1.7;
+  --leading-heading: 1.25;
+
+  /* ===== מרווחים ===== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ===== צורה ===== */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --ledge: 3px; /* גובה המדף של כפתור */
+  --shadow-card: 0 3px 0 var(--color-line); /* "מדף" שטוח בלי טשטוש, במקום צל רגיל */
+  --focus-ring: 3px solid var(--color-celebrate);
+  --focus-offset: 2px;
+  --press-duration: 80ms;
+}
+
+/* ===== עיצוב גלובלי ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* רקע מחברת: רשת נקודות דקה על נייר חם */
+  background-color: var(--color-paper);
+  background-image: radial-gradient(var(--color-primary-soft) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  direction: rtl;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: var(--leading-heading);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/*
+ * קו גל דק מתחת לכותרות ראשיות בלבד.
+ * הצבע בתוך ה-SVG הוא --color-accent (#C8502E), כי אי אפשר להשתמש במשתני CSS בתוך data URI.
+ */
+.wave-underline {
+  display: inline-block;
+  padding-bottom: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4' fill='none' stroke='%23C8502E' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: 20px 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
