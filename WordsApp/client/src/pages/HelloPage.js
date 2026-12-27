@@ -24,7 +24,7 @@ function HelloPage({ user }) {
         </h1>
 
         {!user && <p style={{ textAlign: 'center' }}>צריך להתחבר קודם</p>}
-        {error && <p style={{ textAlign: 'center', color: 'red' }}>{error}</p>}
+        {error && <p style={{ textAlign: 'center', color: 'var(--color-error)' }}>{error}</p>}
         {hello && (
           <p style={{ textAlign: 'center' }}>
             {hello.message}, {hello.name}

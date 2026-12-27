@@ -65,12 +65,18 @@ function AuthPage({ onLogin }) {
         </button>
 
         {message && (
-          <p style={{ color: isError ? 'red' : 'green', textAlign: 'center', marginTop: 12 }}>
+          <p
+            style={{
+              color: isError ? 'var(--color-error)' : 'var(--color-success)',
+              textAlign: 'center',
+              marginTop: 12,
+            }}
+          >
             {message}
           </p>
         )}
 
-        <p style={{ textAlign: 'center', marginTop: 16, color: '#666' }}>
+        <p style={{ textAlign: 'center', marginTop: 16, color: 'var(--color-ink-muted)' }}>
           {mode === 'login' ? 'אין לך חשבון? ' : 'כבר רשום? '}
           <button
             type="button"
@@ -79,7 +85,7 @@ function AuthPage({ onLogin }) {
               background: 'none',
               border: 'none',
               padding: 0,
-              color: '#4f46e5',
+              color: 'var(--color-primary)',
               cursor: 'pointer',
               textDecoration: 'underline',
               fontSize: 'inherit',
