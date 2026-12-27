@@ -71,11 +71,18 @@
 │   └── main.py           # קוד השרת
 └── client/
     ├── Dockerfile
-    ├── package.json      # ספריות JavaScript
-    ├── public/index.html
+    ├── package.json      # ספריות JavaScript, סקריפטים והגדרות ESLint
+    ├── .prettierrc       # כללי עיצוב קוד (Prettier)
+    ├── .editorconfig     # הגדרות עורך אחידות (רווחים, קידוד)
+    ├── public/index.html # עמוד HTML בעברית, מימין לשמאל
     └── src/
         ├── index.js      # נקודת הכניסה של React
-        └── App.js        # קוד הלקוח — מסכי כניסה/הרשמה
+        ├── App.js        # רכיב השורש וניתוב בין הדפים
+        ├── config.js     # כתובת השרת ושם המערכת
+        ├── pages/        # מסך לכל כתובת (כניסה, ברוך הבא, hello)
+        ├── components/   # רכיבים משותפים
+        ├── services/     # פנייה לשרת (api.js)
+        └── styles/       # עיצוב
 ```
 
 ---
@@ -174,6 +181,22 @@ client-1  | You can now view auth-client in the browser.
 ```bash
 docker compose down
 ```
+
+### בדיקת איכות קוד בלקוח (Lint ו-Format)
+
+בלקוח מוגדרים ESLint (מציאת שגיאות בקוד) ו-Prettier (עיצוב קוד אחיד). לפני כל Pull Request מריצים מתוך תיקיית `client`:
+
+```bash
+cd client
+npm install          # פעם ראשונה, או אחרי שינוי ב-package.json
+npm run lint         # בדיקת שגיאות. חייב לעבור בלי שגיאות ובלי אזהרות
+npm run format       # עיצוב אוטומטי של כל הקבצים
+npm run format:check # בדיקה בלבד, בלי לשנות קבצים
+```
+
+ב-VS Code מומלץ להתקין את התוספים **ESLint** ו-**Prettier - Code formatter**, ולהפעיל Format On Save.
+
+> אחרי שינוי ב-`package.json` מריצים את Docker עם `docker compose up --build -V`, כדי שהקונטיינר יתקין מחדש את הספריות.
 
 ### שגיאות נפוצות
 
