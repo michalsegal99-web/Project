@@ -1,0 +1,254 @@
+/*
+ * עיצוב מבנה האתר: קישור הדילוג, ה-Header, הניווט ואזור התוכן.
+ * כל הערכים מגיעים ממשתנים ב-theme.css. מאפיינים לוגיים בלבד (inline / block), בלי left ו-right.
+ * נקודת שבירה: 768px. עד 768px הניווט עובר לפאנל שנפתח בכפתור התפריט.
+ */
+
+/* ===== מסגרת ===== */
+.app-layout {
+  min-height: 100vh;
+}
+
+.app-main {
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+/* main מקבל פוקוס רק מקישור הדילוג; אין צורך במסגרת סביב כל אזור התוכן */
+.app-main:focus {
+  outline: none;
+}
+
+/* ===== קישור "דילוג לתוכן": מוסתר עד שמגיעים אליו ב-Tab ===== */
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-4);
+  z-index: var(--z-skip-link);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--skip-link-bg);
+  color: var(--skip-link-text);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ===== Header ===== */
+.app-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-header);
+  background: var(--header-bg);
+  border-block-end: var(--border-thin) solid var(--header-border);
+  box-shadow: var(--header-ledge);
+  color: var(--header-text);
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: var(--content-max-width);
+  height: var(--header-height);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+/* ===== לוגו ===== */
+.app-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--header-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+/* שלושה פסים אנכיים בגבהים שונים, כמו גל קול */
+.app-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--logo-height);
+}
+
+.app-header__logo-bar {
+  width: var(--logo-bar-width);
+  border-radius: var(--logo-bar-width);
+}
+
+.app-header__logo-bar:nth-child(1) {
+  height: var(--logo-bar-1-height);
+  background: var(--logo-bar-1);
+}
+
+.app-header__logo-bar:nth-child(2) {
+  height: var(--logo-bar-2-height);
+  background: var(--logo-bar-2);
+}
+
+.app-header__logo-bar:nth-child(3) {
+  height: var(--logo-bar-3-height);
+  background: var(--logo-bar-3);
+}
+
+.app-header__brand-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: var(--leading-heading);
+  white-space: nowrap;
+}
+
+/* ===== ניווט ===== */
+.app-header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-header__nav-link {
+  display: block;
+  padding-block: var(--space-2);
+  border-block-end: var(--nav-link-active-bar-size) solid transparent;
+  color: var(--nav-link-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.app-header__nav-link:hover {
+  color: var(--nav-link-hover);
+}
+
+.app-header__nav-link--active,
+.app-header__nav-link--active:hover {
+  color: var(--nav-link-active);
+  border-block-end-color: var(--nav-link-active-bar);
+}
+
+/* ===== כפתור התפריט: מוצג רק במסכים צרים ===== */
+.app-header__menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: var(--border-strong) solid var(--menu-toggle-border);
+  border-radius: var(--radius-md);
+  background: var(--header-bg);
+  cursor: pointer;
+}
+
+/* שלושה קווים: הקו האמצעי הוא האלמנט עצמו, העליון והתחתון הם ::before ו-::after */
+.app-header__menu-icon,
+.app-header__menu-icon::before,
+.app-header__menu-icon::after {
+  display: block;
+  width: var(--menu-icon-width);
+  height: var(--menu-icon-line);
+  border-radius: var(--menu-icon-line);
+  background: var(--menu-toggle-icon);
+  transition: transform var(--transition-fast);
+}
+
+.app-header__menu-icon {
+  position: relative;
+}
+
+.app-header__menu-icon::before,
+.app-header__menu-icon::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+.app-header__menu-icon::before {
+  inset-block-start: calc(var(--space-2) * -1 + var(--menu-icon-line) / 2);
+}
+
+.app-header__menu-icon::after {
+  inset-block-start: calc(var(--space-2) - var(--menu-icon-line) / 2);
+}
+
+/* במצב פתוח הקווים הופכים ל-X */
+.app-header__menu-toggle[aria-expanded='true'] .app-header__menu-icon {
+  background: transparent;
+}
+
+.app-header__menu-toggle[aria-expanded='true'] .app-header__menu-icon::before {
+  inset-block-start: 0;
+  transform: rotate(45deg);
+}
+
+.app-header__menu-toggle[aria-expanded='true'] .app-header__menu-icon::after {
+  inset-block-start: 0;
+  transform: rotate(-45deg);
+}
+
+/* ===== עד 768px: הניווט עובר לפאנל מתחת ל-Header ===== */
+@media (max-width: 768px) {
+  .app-header__menu-toggle {
+    display: inline-flex;
+  }
+
+  .app-header__nav {
+    display: none;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    padding: var(--space-2) var(--layout-gutter) var(--space-4);
+    background: var(--nav-panel-bg);
+    border-block-end: var(--border-thin) solid var(--header-border);
+    box-shadow: var(--header-ledge);
+  }
+
+  .app-header__nav--open {
+    display: block;
+  }
+
+  .app-header__nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+
+  /* בפאנל אנכי הפס של הקישור הפעיל עובר לצד הקישור */
+  .app-header__nav-link {
+    padding: var(--space-3) var(--space-4);
+    border-block-end: none;
+    border-inline-start: var(--nav-link-active-bar-size) solid transparent;
+    border-radius: var(--radius-sm);
+  }
+
+  .app-header__nav-link:hover {
+    background: var(--nav-panel-link-hover-bg);
+  }
+
+  .app-header__nav-link--active,
+  .app-header__nav-link--active:hover {
+    border-inline-start-color: var(--nav-link-active-bar);
+  }
+}
+
+/* ===== מסכים צרים מאוד (360px): להקטין את שם האתר ואת ריווח הצד ===== */
+@media (max-width: 480px) {
+  .app-header,
+  .app-main {
+    --layout-gutter: var(--space-4);
+  }
+
+  .app-header__brand-name {
+    font-size: var(--text-lg);
+  }
+}

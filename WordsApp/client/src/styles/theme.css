@@ -67,6 +67,46 @@
   --focus-ring: 3px solid var(--color-celebrate);
   --focus-offset: 2px;
   --press-duration: 80ms;
+  --transition-fast: 150ms; /* מעברי צבע עדינים (hover) */
+  --border-thin: 1px; /* גבול רגיל של כרטיסים ופסים */
+  --border-strong: 2px; /* גבול של שדות קלט וכפתורי מסגרת */
+  --touch-target: 44px; /* גודל מינימלי לכפתור שנלחץ באצבע */
+
+  /* ===== מבנה האתר (Layout) ===== */
+  --header-height: 64px;
+  --content-max-width: 1120px;
+  --layout-gutter: var(--space-5); /* ריווח הצד של התוכן */
+  --z-header: 100;
+  --z-skip-link: 200; /* קישור הדילוג מעל ה-Header */
+
+  /* ===== משתנים סמנטיים: Header וניווט ===== */
+  --header-bg: var(--color-surface);
+  --header-border: var(--color-line);
+  --header-ledge: var(--shadow-card); /* "מדף" שטוח מתחת ל-Header */
+  --header-text: var(--color-ink);
+  --nav-link-text: var(--color-ink-muted);
+  --nav-link-hover: var(--color-ink);
+  --nav-link-active: var(--color-primary);
+  --nav-link-active-bar: var(--color-accent);
+  --nav-link-active-bar-size: 3px;
+  --nav-panel-bg: var(--color-surface); /* פאנל הניווט במובייל */
+  --nav-panel-link-hover-bg: var(--color-primary-soft);
+  --menu-toggle-border: var(--color-line-strong);
+  --menu-toggle-icon: var(--color-ink);
+  --menu-icon-width: 20px;
+  --menu-icon-line: 2px;
+  --skip-link-bg: var(--color-ink);
+  --skip-link-text: var(--color-on-dark);
+
+  /* ===== הלוגו: שלושה פסים כמו גל קול, בצבעי פס הלשונית ===== */
+  --logo-bar-1: var(--color-primary);
+  --logo-bar-2: var(--color-celebrate);
+  --logo-bar-3: var(--color-accent);
+  --logo-bar-width: 6px;
+  --logo-height: 26px;
+  --logo-bar-1-height: 55%; /* הגבהים יחסיים לגובה הלוגו */
+  --logo-bar-2-height: 100%;
+  --logo-bar-3-height: 75%;
 }
 
 /* ===== עיצוב גלובלי ===== */

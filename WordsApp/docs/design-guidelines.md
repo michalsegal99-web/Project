@@ -226,7 +226,7 @@
 
 ### רקע המחברת
 
-רשת נקודות דקה, כמו בדף של מחברת נקודות. מוגדרת על `body` ב-`theme.css`, וגם על מיכל המסך (`container`) ב-`demoStyles.js`.
+רשת נקודות דקה, כמו בדף של מחברת נקודות. מוגדרת על `body` ב-`theme.css` בלבד, כך שהנקודות רציפות בכל הדף, גם מתחת ל-Header ובתוך אזור התוכן.
 
 ```css
 background-color: var(--color-paper);
@@ -260,7 +260,85 @@ backgroundOrigin: 'border-box',
 
 ---
 
-## 10. לא עושים
+## 10. מבנה האתר (Layout)
+
+כל הדפים מוצגים בתוך `AppLayout` (`client/src/components/layout/`), שמוגדר ב-`App.js` כ-layout route:
+
+```
+<a class="skip-link">          דילוג לתוכן (מוסתר עד Tab)
+<header class="app-header">    פס עליון דביק
+  app-header__brand            לוגו + "SpeechCare AI" (מימין)
+  app-header__menu-toggle      כפתור תפריט (רק עד 768px)
+  <nav class="app-header__nav" aria-label="ניווט ראשי">   קישורים (משמאל)
+<main id="main-content" class="app-main">   הדף הנוכחי (<Outlet />)
+```
+
+### ה-Header
+
+- דביק (`position: sticky`) בגובה `--header-height`, רקע `--header-bg`, גבול תחתון דק ו"מדף" שטוח (`--header-ledge`) – בלי צל מטושטש.
+- **לוגו:** שלושה פסים אנכיים מעוגלים בגבהים שונים, כמו גל קול, בצבעי פס הלשונית (פטרול, חרדל, אדמה). עשוי ב-CSS בלבד.
+- **ניווט:** קישורי `NavLink`. קישור פעיל בצבע `--nav-link-active` עם פס תחתון בעובי `--nav-link-active-bar-size` בצבע `--nav-link-active-bar`. ב-hover הצבע מתכהה בעדינות. הפוקוס – מסגרת החרדל הגלובלית.
+- העיצוב כולו ב-`layout.css` עם שמות BEM (`app-header__nav-link--active`), בלי inline styles, ועם מאפיינים לוגיים בלבד (`margin-inline`, `inset-inline-start`…) כדי ש-RTL יעבוד נכון.
+
+### משתני מבנה
+
+| משתנה                 | ערך                | שימוש                                  |
+| --------------------- | ------------------ | -------------------------------------- |
+| `--header-height`     | 64px               | גובה ה-Header                          |
+| `--content-max-width` | 1120px             | רוחב מקסימלי של התוכן וה-Header        |
+| `--layout-gutter`     | `var(--space-5)`   | ריווח הצד (16px עד 480px)              |
+| `--z-header`          | 100                | שכבת ה-Header                          |
+| `--z-skip-link`       | 200                | קישור הדילוג, מעל ה-Header             |
+
+### משתנים סמנטיים
+
+כל חלק במבנה מקבל משתנה משלו שמצביע על צבע בסיס. כדי לשנות, למשל, את רקע ה-Header, משנים רק את `--header-bg`.
+
+| משתנה                        | מצביע על                 |
+| ---------------------------- | ------------------------ |
+| `--header-bg`                | `--color-surface`        |
+| `--header-border`            | `--color-line`           |
+| `--header-ledge`             | `--shadow-card`          |
+| `--header-text`              | `--color-ink`            |
+| `--nav-link-text`            | `--color-ink-muted`      |
+| `--nav-link-hover`           | `--color-ink`            |
+| `--nav-link-active`          | `--color-primary`        |
+| `--nav-link-active-bar`      | `--color-accent`         |
+| `--nav-panel-bg`             | `--color-surface`        |
+| `--nav-panel-link-hover-bg`  | `--color-primary-soft`   |
+| `--menu-toggle-border`       | `--color-line-strong`    |
+| `--menu-toggle-icon`         | `--color-ink`            |
+| `--skip-link-bg`             | `--color-ink`            |
+| `--skip-link-text`           | `--color-on-dark`        |
+| `--logo-bar-1/2/3`           | primary / celebrate / accent |
+
+### רספונסיביות – נקודת שבירה 768px
+
+- **מעל 768px:** הניווט בשורה, משמאל.
+- **עד 768px:** הניווט מוסתר, ובמקומו כפתור תפריט (שלושה קווים, `aria-expanded`, `aria-controls`, `aria-label="פתיחת תפריט"`). הכפתור פותח פאנל מתחת ל-Header; בפאנל הפס של הקישור הפעיל עובר לצד הקישור.
+- הפאנל נסגר כשבוחרים קישור, כשלוחצים Escape (והפוקוס חוזר לכפתור), וכשהמסך מתרחב מעבר ל-768px.
+- **עד 480px:** ריווח הצד יורד ל-`--space-4` ושם האתר קטן ל-`--text-lg`, כדי שהכול ייכנס ברוחב 360px.
+- נקודת השבירה כתובה גם ב-`Header.js` (`DESKTOP_QUERY`). משנים את שתיהן יחד.
+
+### נגישות
+
+- קישור "דילוג לתוכן" ראשון בדף, מוסתר עד שמגיעים אליו ב-Tab, ומוביל ל-`<main id="main-content">`.
+- תגיות סמנטיות: `<header>`, `<nav aria-label="ניווט ראשי">`, `<main>`.
+
+### הוספת דף חדש לתפריט
+
+1. יוצרים את הדף ב-`client/src/pages/` ומוסיפים לו `<Route>` ב-`App.js`, **בתוך** ה-Route של `AppLayout`.
+2. מוסיפים שורה אחת ב-`client/src/config/navigation.js`:
+
+```js
+{ label: 'התרגולים שלי', to: '/practice' },
+```
+
+אין צורך לגעת ב-Header.
+
+---
+
+## 11. לא עושים
 
 - ❌ סגול או אינדיגו – בשום מקום.
 - ❌ הדרגות צבע (gradients). החריג היחיד: פס הלשונית, עם עצירות חדות בלבד (סעיף 9).
