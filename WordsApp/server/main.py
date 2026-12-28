@@ -85,7 +85,12 @@ def login(credentials: UserCredentials):
 # נקודת קצה לבדיקה שהשרת עובד
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok"}
+    supabase_configured = bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY"))
+    return {
+        "status": "ok",
+        "environment": os.getenv("APP_ENV", "development"),
+        "database_configured": supabase_configured,
+    }
 
 
 @app.get("/api/hello/{name}")
