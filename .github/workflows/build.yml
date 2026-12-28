@@ -1,0 +1,86 @@
+name: Build
+
+# Runs on every pull request to main, and again after the merge.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the older run.
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: WordsApp/client
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20' # same version as client/Dockerfile
+          cache: npm
+          cache-dependency-path: WordsApp/client/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Build
+        run: npm run build
+
+  backend:
+    name: Backend build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: WordsApp/server
+    env:
+      # Placeholders only: main.py creates the Supabase client on import,
+      # but the health check never contacts the database.
+      SUPABASE_URL: https://example.supabase.co
+      SUPABASE_KEY: ci.placeholder.key
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11' # same version as server/Dockerfile
+          cache: pip
+          cache-dependency-path: WordsApp/server/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip check
+
+      - name: Compile sources
+        run: python -m compileall -q .
+
+      - name: Start the app and call the health check
+        run: |
+          python - <<'PY'
+          from fastapi.testclient import TestClient
+          from main import app
+
+          response = TestClient(app).get("/api/health")
+          assert response.status_code == 200, response.text
+          assert response.json() == {"status": "ok"}, response.text
+          PY
