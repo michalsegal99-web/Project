@@ -1,0 +1,59 @@
+name: Release
+
+# Runs after the Build workflow finishes on main, and deploys only if it passed.
+# To deploy again by hand: Actions -> Build -> Run workflow, on main.
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One release at a time. A running release is never cancelled in the middle.
+concurrency:
+  group: release-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to production
+    # The event check keeps out pull requests from a fork whose branch is also named main.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - name: Trigger the deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILT_SHA: ${{ github.event.workflow_run.head_sha }}
+          # Secret URLs from the hosting service: anyone who has one can deploy.
+          SERVER_DEPLOY_HOOK_URL: ${{ secrets.SERVER_DEPLOY_HOOK_URL }}
+          CLIENT_DEPLOY_HOOK_URL: ${{ secrets.CLIENT_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$SERVER_DEPLOY_HOOK_URL" ] && [ -z "$CLIENT_DEPLOY_HOOK_URL" ]; then
+            echo "::warning::Nothing was deployed: the deploy hook secrets are not set yet. See README.md."
+            exit 0
+          fi
+          if [ -z "$SERVER_DEPLOY_HOOK_URL" ] || [ -z "$CLIENT_DEPLOY_HOOK_URL" ]; then
+            echo "::error::Only one deploy hook secret is set. Both SERVER_DEPLOY_HOOK_URL and CLIENT_DEPLOY_HOOK_URL are required."
+            exit 1
+          fi
+
+          # The hooks deploy the latest commit on main, so it must be the one that was built.
+          latest_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [ "$latest_sha" != "$BUILT_SHA" ]; then
+            echo "::notice::Skipped: main has a newer commit, which is released after its own build."
+            exit 0
+          fi
+
+          curl --fail --silent --show-error --max-time 60 --output /dev/null --request POST "$SERVER_DEPLOY_HOOK_URL"
+          echo "Server deployment requested."
+          curl --fail --silent --show-error --max-time 60 --output /dev/null --request POST "$CLIENT_DEPLOY_HOOK_URL"
+          echo "Client deployment requested."
+          echo "Requested deployment of $BUILT_SHA" >> "$GITHUB_STEP_SUMMARY"
