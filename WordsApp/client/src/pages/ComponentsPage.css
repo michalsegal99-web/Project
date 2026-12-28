@@ -1,0 +1,54 @@
+/* דף תצוגת הרכיבים: כל סעיף הוא כרטיס פשוט (בלי פס לשונית, שמיועד רק לכרטיס הראשי במסך) */
+
+.components-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.components-page__intro h1 {
+  margin: 0;
+}
+
+.components-page__lead {
+  margin: var(--space-3) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.components-page__section {
+  padding: var(--space-5);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+
+.components-page__section-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.components-page__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.components-page__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+}
+
+.components-page__section > .components-page__stack:first-of-type {
+  margin-block-start: 0;
+}
+
+.components-page__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}

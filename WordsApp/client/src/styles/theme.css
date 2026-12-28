@@ -1,5 +1,5 @@
 /*
- * הנחיות העיצוב של SpeechCare AI: "מחברת של קלינאית".
+ * הנחיות העיצוב של SpeechCare AI: "דפוס על נייר" (המשך של "מחברת של קלינאית").
  * תיעוד מלא: WordsApp/docs/design-guidelines.md
  *
  * נקודות שבירה (לתיעוד בלבד, אי אפשר להשתמש במשתני CSS בתוך media queries):
@@ -9,31 +9,44 @@
  */
 
 :root {
-  /* ===== צבעים ===== */
-  --color-paper: #fbf7f0; /* רקע הדף */
-  --color-surface: #ffffff; /* כרטיסים */
-  --color-ink: #1e2a32; /* טקסט ראשי */
+  /* ===== צבעים: נייר ודיו ===== */
+  --color-paper: #f3ebdd; /* רקע הדף: חול חם */
+  --color-paper-dot: #e3d6c1; /* הנקודות ברקע המחברת, המסלול של ה-Spinner */
+  --color-surface: #fff8ec; /* כרטיסים: שמנת */
+  --color-field-bg: #fffdf6; /* רקע שדות הקלט */
+  --color-ink: #1e2a32; /* טקסט ראשי, גבולות דיו וצל ההדפסה */
   --color-ink-muted: #5b6770; /* טקסט משני */
-  --color-line: #e6ddcf; /* גבולות וקווי הפרדה */
-  --color-line-strong: #d9cfbf; /* גבול של שדות קלט */
+  --color-line: #e6ddcf; /* קווי הפרדה עדינים */
+  --color-line-strong: #d9cfbf; /* קווי הפרדה חזקים יותר */
+  --color-line-input: #938878; /* גבול שדות קלט (3.3:1 על surface) */
+
+  /* ===== צבעים: כלי כתיבה ===== */
   --color-primary: #0e6b63; /* ירוק פטרול: פעולות רגילות */
   --color-primary-hover: #0c5e57;
-  --color-primary-ledge: #0a524c; /* ה"מדף" שבתחתית הכפתור */
-  --color-primary-soft: #e2f0ec; /* נקודות רקע המחברת, רקעים עדינים */
-  --color-accent: #c8502e; /* אדמה כתומה: הפעולה המרכזית במסך בלבד */
-  --color-accent-hover: #b54728;
-  --color-accent-ledge: #8f3820;
+  --color-primary-deep: #0b4f4a; /* פטרול עמוק: רקע ה-Header */
+  --color-primary-ink: #0a4d47; /* טקסט פטרול כהה: ghost, כותרת info */
+  --color-primary-soft: #e2f0ec; /* רקע עדין בגוון פטרול */
+  --color-accent: #c24a26; /* אדמה כתומה: הפעולה המרכזית במסך בלבד */
+  --color-accent-hover: #a93f20;
+  --color-accent-light: #e8734f; /* הפס השלישי בלוגו, על רקע כהה בלבד */
   --color-accent-soft: #fbe6dd; /* רקע עדין בגוון אדמה */
   --color-celebrate: #f2b23a; /* חרדל: נקודות, הצלחות בתרגול, פוקוס */
   --color-celebrate-soft: #fcefd3;
   --color-celebrate-ink: #7a5300;
-  --color-success: #2f7d46;
-  --color-success-soft: #e6f2e9;
-  --color-error: #b3261e;
-  --color-error-soft: #fbe9e7;
-  --color-warning: #8a5a00;
-  --color-warning-soft: #fcefd3;
-  --color-on-dark: #ffffff; /* טקסט על רקע primary, accent, success או error */
+  --color-on-dark: #fff8ec; /* טקסט על רקע כהה או צבעוני */
+  --color-on-dark-muted: #c9dcd6; /* קישורים לא פעילים ב-Header */
+
+  /* ===== צבעים: מצבים והודעות ===== */
+  --color-success: #2f7d46; /* גם הסמל בהודעת הצלחה */
+  --color-success-soft: #e1eedd; /* רקע הודעת הצלחה */
+  --color-success-border: #1f5c34; /* גבול וכותרת של הודעת הצלחה */
+  --color-error: #b3261e; /* גם הסמל בהודעת שגיאה */
+  --color-error-soft: #fbe3dc;
+  --color-error-border: #8e2a1e;
+  --color-warning: #8a5a00; /* גם הסמל בהודעת אזהרה */
+  --color-warning-soft: #fcebc6;
+  --color-warning-border: #6b4600;
+  --color-info-soft: #dcebe6; /* הסמל של info הוא --color-primary, והגבול --color-primary-ink */
 
   /* ===== טיפוגרפיה ===== */
   --font-heading: 'Secular One', 'Rubik', Arial, sans-serif; /* לכותרות בלבד. משקל 400 בלבד */
@@ -60,17 +73,25 @@
 
   /* ===== צורה ===== */
   --radius-sm: 6px;
-  --radius-md: 10px;
+  --radius-md: 10px; /* כפתורים, שדות, הודעות */
+  --radius-card: 14px; /* כרטיסים ודיאלוג */
   --radius-lg: 16px;
-  --ledge: 3px; /* גובה המדף של כפתור */
-  --shadow-card: 0 3px 0 var(--color-line); /* "מדף" שטוח בלי טשטוש, במקום צל רגיל */
+  --border-thin: 1px; /* קווי הפרדה */
+  --border-strong: 2px; /* גבול של שדות קלט, הודעות וכפתור התפריט */
+  --border-ink: var(--border-strong) solid var(--color-ink); /* גבול דיו של כפתורים וכרטיסים */
   --focus-ring: 3px solid var(--color-celebrate);
   --focus-offset: 2px;
-  --press-duration: 80ms;
-  --transition-fast: 150ms; /* מעברי צבע עדינים (hover) */
-  --border-thin: 1px; /* גבול רגיל של כרטיסים ופסים */
-  --border-strong: 2px; /* גבול של שדות קלט וכפתורי מסגרת */
+  --transition-fast: 150ms;
   --touch-target: 44px; /* גודל מינימלי לכפתור שנלחץ באצבע */
+
+  /*
+   * ===== צל "הדפסה": חד, בלי טשטוש =====
+   * היסט ה-x שלילי בכוונה: האתר מימין לשמאל, ולכן הצל נופל כלפי מטה ושמאלה,
+   * כמו דף שהודפס מעט מוזז לכיוון סוף השורה.
+   */
+  --shadow-print: -3px 3px 0 var(--color-ink);
+  --shadow-print-hover: -4px 4px 0 var(--color-ink);
+  --shadow-card: -5px 5px 0 rgba(30, 42, 50, 0.16); /* --color-ink שקוף */
 
   /* ===== מבנה האתר (Layout) ===== */
   --header-height: 64px;
@@ -80,33 +101,143 @@
   --z-skip-link: 200; /* קישור הדילוג מעל ה-Header */
 
   /* ===== משתנים סמנטיים: Header וניווט ===== */
-  --header-bg: var(--color-surface);
-  --header-border: var(--color-line);
-  --header-ledge: var(--shadow-card); /* "מדף" שטוח מתחת ל-Header */
-  --header-text: var(--color-ink);
-  --nav-link-text: var(--color-ink-muted);
-  --nav-link-hover: var(--color-ink);
-  --nav-link-active: var(--color-primary);
-  --nav-link-active-bar: var(--color-accent);
+  --header-bg: var(--color-primary-deep);
+  --header-text: var(--color-on-dark);
+  --header-border: var(--color-celebrate); /* קו חרדל בתחתית ה-Header */
+  --header-border-size: 3px;
+  --nav-link-text: var(--color-on-dark-muted);
+  --nav-link-hover: var(--color-on-dark);
+  --nav-link-active: var(--color-on-dark);
+  --nav-link-active-bar: var(--color-celebrate);
   --nav-link-active-bar-size: 3px;
-  --nav-panel-bg: var(--color-surface); /* פאנל הניווט במובייל */
-  --nav-panel-link-hover-bg: var(--color-primary-soft);
-  --menu-toggle-border: var(--color-line-strong);
-  --menu-toggle-icon: var(--color-ink);
+  --nav-panel-bg: var(--header-bg); /* פאנל הניווט במובייל */
+  --nav-panel-link-hover-bg: var(--color-primary);
+  --menu-toggle-border: var(--color-on-dark);
+  --menu-toggle-icon: var(--color-on-dark);
   --menu-icon-width: 20px;
   --menu-icon-line: 2px;
   --skip-link-bg: var(--color-ink);
   --skip-link-text: var(--color-on-dark);
+  --skip-link-border: var(--color-celebrate); /* כדי שיבלוט גם מעל ה-Header הכהה */
 
-  /* ===== הלוגו: שלושה פסים כמו גל קול, בצבעי פס הלשונית ===== */
-  --logo-bar-1: var(--color-primary);
+  /* ===== הלוגו: שלושה פסים כמו גל קול, בצבעים בהירים על ה-Header הכהה ===== */
+  --logo-bar-1: var(--color-on-dark);
   --logo-bar-2: var(--color-celebrate);
-  --logo-bar-3: var(--color-accent);
+  --logo-bar-3: var(--color-accent-light);
   --logo-bar-width: 6px;
   --logo-height: 26px;
   --logo-bar-1-height: 55%; /* הגבהים יחסיים לגובה הלוגו */
   --logo-bar-2-height: 100%;
   --logo-bar-3-height: 75%;
+
+  /* ===== כרטיסים ===== */
+  --card-bg: var(--color-surface);
+  --card-border: var(--border-ink);
+  --card-radius: var(--radius-card);
+  --card-shadow: var(--shadow-card);
+
+  /* ===== פס הלשונית: שלושה מקטעים אחידים (עצירות חדות, לא מעבר צבע) ===== */
+  --tab-strip-image: linear-gradient(
+    to right,
+    var(--color-primary) 0 33.333%,
+    var(--color-celebrate) 33.333% 66.666%,
+    var(--color-accent) 66.666% 100%
+  );
+  --tab-strip-height: 6px;
+
+  /* ===== רכיבים משותפים: Button ===== */
+  --button-min-height: var(--touch-target);
+  --button-padding-block: 10px;
+  --button-padding-inline: 20px;
+  --button-padding-block-sm: var(--space-2);
+  --button-padding-inline-sm: var(--space-4);
+  --button-font-size: var(--text-base);
+  --button-font-size-sm: var(--text-sm);
+  --button-font-weight: 500;
+  --button-radius: var(--radius-md);
+  --button-border: var(--border-ink);
+  --button-shadow: var(--shadow-print);
+  --button-shadow-hover: var(--shadow-print-hover);
+  --button-hover-shift: 1px, -1px; /* ב-hover הכפתור "מתרומם" מהצל */
+  --button-active-shift: -3px, 3px; /* בלחיצה הכפתור "נלחץ לתוך הנייר", בדיוק למקום הצל */
+  --button-disabled-opacity: 0.5;
+  --button-primary-bg: var(--color-primary);
+  --button-primary-bg-hover: var(--color-primary-hover);
+  --button-primary-text: var(--color-on-dark);
+  --button-accent-bg: var(--color-accent);
+  --button-accent-bg-hover: var(--color-accent-hover);
+  --button-accent-text: var(--color-on-dark);
+  --button-secondary-bg: var(--color-surface);
+  --button-secondary-bg-hover: var(--color-paper);
+  --button-secondary-text: var(--color-ink);
+  --button-ghost-text: var(--color-primary-ink);
+  --button-ghost-marker: var(--color-celebrate); /* "קו מרקר" ב-hover */
+  --button-ghost-marker-height: 40%; /* יחסית לגובה הטקסט */
+
+  /* ===== רכיבים משותפים: Spinner ו-LoadingState ===== */
+  --spinner-color: var(--color-primary);
+  --spinner-track: var(--color-paper-dot);
+  --spinner-size-sm: 16px;
+  --spinner-size-md: 32px;
+  --spinner-thickness-sm: 2px;
+  --spinner-thickness-md: 3px;
+  --spinner-duration: 800ms;
+  --loading-state-text: var(--color-ink-muted);
+
+  /* ===== רכיבים משותפים: TextField ===== */
+  --field-bg: var(--color-field-bg);
+  --field-text: var(--color-ink);
+  --field-border: var(--color-line-input);
+  --field-border-hover: var(--color-ink-muted);
+  --field-border-focus: var(--color-primary);
+  --field-border-error: var(--alert-error-border);
+  --field-label: var(--color-ink);
+  --field-hint: var(--color-ink-muted);
+  --field-error-text: var(--color-error);
+  --field-required-mark: var(--color-error);
+  --field-radius: var(--radius-md);
+  --field-padding-block: var(--space-2);
+  --field-padding-inline: var(--space-3);
+  --field-disabled-opacity: 0.6;
+
+  /* ===== רכיבים משותפים: Dialog ===== */
+  --z-dialog: 300; /* מעל ה-Header וקישור הדילוג */
+  --dialog-backdrop: rgba(30, 42, 50, 0.55); /* --color-ink (#1E2A32) שקוף למחצה */
+  --dialog-bg: var(--card-bg);
+  --dialog-border: var(--card-border);
+  --dialog-radius: var(--card-radius);
+  --dialog-shadow: var(--card-shadow);
+  --dialog-max-width: 480px;
+  --dialog-padding: var(--space-6);
+  --dialog-close-icon: var(--color-ink);
+  --dialog-close-bg-hover: var(--color-paper);
+  --dialog-close-icon-size: 16px;
+  --dialog-close-icon-line: 2px;
+
+  /* ===== רכיבים משותפים: Alert ו-ErrorState (כרטיסיית תיוק) ===== */
+  --alert-text: var(--color-ink);
+  --alert-border-size: var(--border-strong);
+  --alert-radius: var(--radius-md);
+  --alert-icon-size: 28px;
+  --alert-icon-radius: 7px;
+  --alert-icon-text: var(--color-on-dark);
+  --alert-content-min-width: 12rem; /* מתחת לזה הפעולה יורדת לשורה חדשה */
+  --alert-error-bg: var(--color-error-soft);
+  --alert-error-border: var(--color-error-border);
+  --alert-error-icon: var(--color-error);
+  --alert-error-shadow: -3px 3px 0 rgba(142, 42, 30, 0.25); /* --color-error-border שקוף */
+  --alert-success-bg: var(--color-success-soft);
+  --alert-success-border: var(--color-success-border);
+  --alert-success-icon: var(--color-success);
+  --alert-success-shadow: -3px 3px 0 rgba(31, 92, 52, 0.25); /* --color-success-border שקוף */
+  --alert-warning-bg: var(--color-warning-soft);
+  --alert-warning-border: var(--color-warning-border);
+  --alert-warning-icon: var(--color-warning);
+  --alert-warning-shadow: -3px 3px 0 rgba(107, 70, 0, 0.25); /* --color-warning-border שקוף */
+  --alert-info-bg: var(--color-info-soft);
+  --alert-info-border: var(--color-primary-ink);
+  --alert-info-icon: var(--color-primary);
+  --alert-info-shadow: -3px 3px 0 rgba(10, 77, 71, 0.25); /* --color-primary-ink שקוף */
 }
 
 /* ===== עיצוב גלובלי ===== */
@@ -120,7 +251,7 @@ body {
   margin: 0;
   /* רקע מחברת: רשת נקודות דקה על נייר חם */
   background-color: var(--color-paper);
-  background-image: radial-gradient(var(--color-primary-soft) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(var(--color-paper-dot) 1.5px, transparent 1.5px);
   background-size: 22px 22px;
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -146,15 +277,28 @@ h4 {
 
 /*
  * קו גל דק מתחת לכותרות ראשיות בלבד.
- * הצבע בתוך ה-SVG הוא --color-accent (#C8502E), כי אי אפשר להשתמש במשתני CSS בתוך data URI.
+ * הצבע בתוך ה-SVG הוא --color-accent (#C24A26), כי אי אפשר להשתמש במשתני CSS בתוך data URI.
  */
 .wave-underline {
   display: inline-block;
-  padding-bottom: 10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4' fill='none' stroke='%23C8502E' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  padding-block-end: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4' fill='none' stroke='%23C24A26' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: bottom center;
   background-size: 20px 8px;
+}
+
+/* טקסט לקוראי מסך בלבד: לא נראה על המסך, אבל נקרא בקול */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

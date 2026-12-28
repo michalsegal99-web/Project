@@ -1,0 +1,17 @@
+/* מצב טעינה: Spinner וטקסט זה מתחת לזה, במרכז האזור */
+
+.ui-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  text-align: center;
+}
+
+.ui-loading-state__label {
+  margin: 0;
+  color: var(--loading-state-text);
+  font-size: var(--text-sm);
+}

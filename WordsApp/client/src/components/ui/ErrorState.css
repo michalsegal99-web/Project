@@ -1,0 +1,5 @@
+/* מצב שגיאה: Alert מסוג error, עם מעט יותר ריווח כי הוא תופס אזור שלם */
+
+.ui-error-state {
+  padding-block: var(--space-4);
+}

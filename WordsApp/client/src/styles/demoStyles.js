@@ -1,5 +1,5 @@
 // עיצוב זמני של מסכי הדוגמה, מבוסס על משתני העיצוב שב-theme.css (משימה 395).
-// יוחלף ברכיבים המשותפים (משימה 397).
+// כפתורים, שדות והודעות כבר מגיעים מהרכיבים המשותפים ב-components/ui (משימה 397).
 const demoStyles = {
   container: {
     // ממלא את אזור התוכן שמתחת ל-Header. רקע המחברת מגיע מ-body, כך שהנקודות רציפות בכל הדף.
@@ -13,18 +13,18 @@ const demoStyles = {
   },
   card: {
     // פס "לשונית" בראש הכרטיס: שלושה מקטעים אחידים (עצירות חדות, לא מעבר צבע).
-    // background-origin: border-box כדי שהפס יכסה גם את הגבול העליון וייחתך לפי הפינות המעוגלות.
-    backgroundColor: 'var(--color-surface)',
-    backgroundImage:
-      'linear-gradient(to right, var(--color-primary) 0 33.333%, var(--color-celebrate) 33.333% 66.666%, var(--color-accent) 66.666% 100%)',
-    backgroundSize: '100% 6px',
+    // הפס יושב בתוך גבול הדיו (padding-box), ונחתך לפי הפינות הפנימיות.
+    backgroundColor: 'var(--card-bg)',
+    backgroundImage: 'var(--tab-strip-image)',
+    backgroundSize: '100% var(--tab-strip-height)',
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'top',
-    backgroundOrigin: 'border-box',
+    backgroundOrigin: 'padding-box',
+    backgroundClip: 'padding-box',
     padding: 'var(--space-6)',
-    border: 'var(--border-thin) solid var(--color-line)',
-    borderRadius: 'var(--radius-lg)',
-    boxShadow: 'var(--shadow-card)',
+    border: 'var(--card-border)',
+    borderRadius: 'var(--card-radius)',
+    boxShadow: 'var(--card-shadow)',
     width: '100%',
     maxWidth: '360px',
     display: 'flex',
@@ -38,29 +38,6 @@ const demoStyles = {
     fontWeight: 400,
     marginBottom: 'var(--space-2)',
     alignSelf: 'center', // כדי שקו הגל יהיה ברוחב הטקסט וממורכז מתחתיו
-  },
-  input: {
-    padding: 'var(--space-3)',
-    borderRadius: 'var(--radius-md)',
-    border: '2px solid var(--color-line-strong)',
-    background: 'var(--color-paper)',
-    color: 'var(--color-ink)',
-    fontFamily: 'var(--font-body)',
-    fontSize: 'var(--text-base)',
-    textAlign: 'right',
-  },
-  button: {
-    padding: 'var(--space-3)',
-    background: 'var(--color-primary)',
-    color: 'var(--color-on-dark)',
-    border: 'none',
-    borderBottom: 'var(--ledge) solid var(--color-primary-ledge)',
-    borderRadius: 'var(--radius-md)',
-    fontFamily: 'var(--font-body)',
-    fontSize: 'var(--text-base)',
-    fontWeight: 500,
-    cursor: 'pointer',
-    marginTop: 'var(--space-1)',
   },
   tagWrapper: {
     textAlign: 'center',
