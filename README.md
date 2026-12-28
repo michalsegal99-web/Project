@@ -32,6 +32,15 @@
 - חובה לפחות אישור אחד (Approve) לפני merge
 - אין push ישיר ל-`main`
 
+### Build אוטומטי
+
+ה-pipeline שב-[`.github/workflows/build.yml`](.github/workflows/build.yml) רץ בכל Pull Request ל-`main` ובכל merge:
+
+- **Frontend build** — התקנה, lint, בדיקת פורמט ו-build
+- **Backend build** — התקנה, קומפילציה ובדיקה שהשרת עולה (`/api/health`)
+
+את התוצאה רואים בלשונית **Checks** ב-PR. ממזגים רק כששתי הבדיקות ירוקות.
+
 ## צוות
 
 שרה גולדפילד · אלישבע בלסברגר · נריה (שרית) יסכה · מיכל סגל
