@@ -2,13 +2,12 @@
 // יוחלף ברכיבים המשותפים (משימה 397).
 const demoStyles = {
   container: {
-    minHeight: '100vh',
+    // ממלא את אזור התוכן שמתחת ל-Header. רקע המחברת מגיע מ-body, כך שהנקודות רציפות בכל הדף.
+    minHeight: 'calc(100vh - var(--header-height))',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'var(--color-paper)',
-    backgroundImage: 'radial-gradient(var(--color-primary-soft) 1.5px, transparent 1.5px)',
-    backgroundSize: '22px 22px',
+    paddingBlock: 'var(--space-6)',
     fontFamily: 'var(--font-body)',
     direction: 'rtl',
   },
@@ -23,10 +22,11 @@ const demoStyles = {
     backgroundPosition: 'top',
     backgroundOrigin: 'border-box',
     padding: 'var(--space-6)',
-    border: '1px solid var(--color-line)',
+    border: 'var(--border-thin) solid var(--color-line)',
     borderRadius: 'var(--radius-lg)',
     boxShadow: 'var(--shadow-card)',
-    width: '360px',
+    width: '100%',
+    maxWidth: '360px',
     display: 'flex',
     flexDirection: 'column',
     gap: 'var(--space-3)',
