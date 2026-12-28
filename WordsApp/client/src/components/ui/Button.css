@@ -1,0 +1,149 @@
+/*
+ * עיצוב הכפתור המשותף בסגנון "דפוס על נייר": גבול דיו וצל הדפסה חד (בלי טשטוש).
+ * hover: הכפתור "מתרומם" והצל גדל. active: הכפתור "נלחץ לתוך הנייר" בדיוק למקום הצל, והצל נעלם.
+ * כל סוג (variant) מגדיר משתנים פרטיים (--_bg, --_shadow וכו'), והמחלקה הבסיסית משתמשת בהם.
+ */
+
+.ui-button {
+  --_bg: var(--button-primary-bg);
+  --_bg-hover: var(--button-primary-bg-hover);
+  --_text: var(--button-primary-text);
+  --_border: var(--button-border);
+  --_shadow: var(--button-shadow);
+  --_shadow-hover: var(--button-shadow-hover);
+  --_hover-shift: var(--button-hover-shift);
+  --_active-shift: var(--button-active-shift);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-min-height);
+  padding: var(--button-padding-block) var(--button-padding-inline);
+  border: var(--_border);
+  border-radius: var(--button-radius);
+  background-color: var(--_bg);
+  box-shadow: var(--_shadow);
+  color: var(--_text);
+  font-family: var(--font-body);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: var(--leading-heading);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.ui-button:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--_bg-hover);
+  box-shadow: var(--_shadow-hover);
+  transform: translate(var(--_hover-shift));
+}
+
+.ui-button:active:not(:disabled):not([aria-disabled='true']) {
+  box-shadow: none;
+  transform: translate(var(--_active-shift));
+}
+
+/* ===== סוגים ===== */
+.ui-button--accent {
+  --_bg: var(--button-accent-bg);
+  --_bg-hover: var(--button-accent-bg-hover);
+  --_text: var(--button-accent-text);
+}
+
+.ui-button--secondary {
+  --_bg: var(--button-secondary-bg);
+  --_bg-hover: var(--button-secondary-bg-hover);
+  --_text: var(--button-secondary-text);
+}
+
+/*
+ * ghost: טקסט בלבד, בלי גבול, בלי צל ובלי תזוזה.
+ * הגבול שקוף (ולא none) כדי שהגובה יהיה זהה לשאר הכפתורים באותה שורה.
+ */
+.ui-button--ghost {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_text: var(--button-ghost-text);
+  --_border: var(--border-strong) solid transparent;
+  --_shadow: none;
+  --_shadow-hover: none;
+  --_hover-shift: 0px, 0px;
+  --_active-shift: 0px, 0px;
+}
+
+/*
+ * "קו מרקר" בחרדל מתחת לטקסט, שנפרש מצד ההתחלה של השורה ב-hover ובפוקוס.
+ * ה-linear-gradient כאן הוא צבע אחיד אחד (אותו צבע בשתי הנקודות), לא מעבר צבע:
+ * זו הדרך היחידה ב-CSS לצייר מלבן צבעוני שאפשר לשנות את הרוחב שלו עם background-size.
+ * background-position לא תומך בערכים לוגיים, ולכן הצד נקבע לפי כיוון הטקסט (:dir).
+ */
+.ui-button--ghost .ui-button__label {
+  background-image: linear-gradient(var(--button-ghost-marker), var(--button-ghost-marker));
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 0% var(--button-ghost-marker-height);
+  transition: background-size var(--transition-fast);
+}
+
+.ui-button--ghost:dir(ltr) .ui-button__label {
+  background-position: left bottom;
+}
+
+.ui-button--ghost:hover:not(:disabled):not([aria-disabled='true']) .ui-button__label,
+.ui-button--ghost:focus-visible .ui-button__label {
+  background-size: 100% var(--button-ghost-marker-height);
+}
+
+/* ===== גדלים ===== */
+.ui-button--sm {
+  padding: var(--button-padding-block-sm) var(--button-padding-inline-sm);
+  font-size: var(--button-font-size-sm);
+}
+
+.ui-button--full-width {
+  width: 100%;
+}
+
+/* ===== מצבים: disabled ו-loading – עמום, בלי צל ובלי תזוזה ===== */
+.ui-button:disabled,
+.ui-button--loading {
+  box-shadow: none;
+  opacity: var(--button-disabled-opacity);
+}
+
+.ui-button:disabled {
+  cursor: not-allowed;
+}
+
+.ui-button--loading {
+  cursor: progress;
+}
+
+/* הטקסט נשאר במקום (שומר על הרוחב ונקרא לקוראי מסך), אבל לא נראה */
+.ui-button--loading .ui-button__label {
+  opacity: 0;
+}
+
+.ui-button__spinner {
+  --spinner-color: currentColor;
+  --spinner-track: transparent;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button,
+  .ui-button--ghost .ui-button__label {
+    transition: none;
+  }
+}

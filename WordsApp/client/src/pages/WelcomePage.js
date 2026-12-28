@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import styles from '../styles/demoStyles';
+import { Button } from '../components/ui';
 
 // מסך ברוך הבא, למשתמש מחובר
 function WelcomePage({ user, onLogout }) {
@@ -16,9 +17,9 @@ function WelcomePage({ user, onLogout }) {
         <Link to="/hello" style={styles.link}>
           לדף hello
         </Link>
-        <button style={styles.button} onClick={onLogout}>
+        <Button fullWidth onClick={onLogout}>
           התנתק
-        </button>
+        </Button>
       </div>
     </div>
   );

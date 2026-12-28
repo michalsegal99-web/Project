@@ -1,0 +1,40 @@
+/*
+ * עיגול טעינה: מסגרת עגולה בצבע --spinner-track, עם רבע עליון בצבע --spinner-color שמסתובב.
+ * אפשר לשנות את הצבעים בהקשר מסוים על ידי הגדרה מחדש של --spinner-color ו---spinner-track.
+ */
+
+.ui-spinner-wrapper {
+  display: inline-flex;
+}
+
+.ui-spinner {
+  --_size: var(--spinner-size-md);
+  --_thickness: var(--spinner-thickness-md);
+
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--_size);
+  height: var(--_size);
+  border: var(--_thickness) solid var(--spinner-track);
+  border-block-start-color: var(--spinner-color);
+  border-radius: 50%;
+  animation: ui-spinner-rotate var(--spinner-duration) linear infinite;
+}
+
+.ui-spinner--sm {
+  --_size: var(--spinner-size-sm);
+  --_thickness: var(--spinner-thickness-sm);
+}
+
+@keyframes ui-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* בלי תנועה: העיגול נשאר במקום, והטקסט שלידו (או הטקסט הנסתר) מסביר שזו טעינה */
+@media (prefers-reduced-motion: reduce) {
+  .ui-spinner {
+    animation: none;
+  }
+}

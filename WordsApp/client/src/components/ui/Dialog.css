@@ -1,0 +1,138 @@
+/*
+ * דיאלוג בסגנון "דפוס על נייר": כרטיס שמנת עם גבול דיו, פס הלשונית בראשו וצל הדפסה חד,
+ * מעל רקע בצבע דיו שקוף למחצה. בלי צל מטושטש ובלי טשטוש רקע.
+ */
+
+/* נעילת הגלילה של הדף בזמן שהדיאלוג פתוח (המחלקה נוספת ל-body מ-Dialog.js) */
+body.ui-scroll-locked {
+  overflow: hidden;
+}
+
+.ui-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--layout-gutter);
+  background: var(--dialog-backdrop);
+}
+
+.ui-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--dialog-max-width);
+  max-height: 100%;
+  border: var(--dialog-border);
+  border-radius: var(--dialog-radius);
+  background-color: var(--dialog-bg);
+  /* פס הלשונית בתוך גבול הדיו, ונחתך לפי הפינות הפנימיות */
+  background-image: var(--tab-strip-image);
+  background-size: 100% var(--tab-strip-height);
+  background-repeat: no-repeat;
+  background-position: top;
+  background-origin: padding-box;
+  background-clip: padding-box;
+  box-shadow: var(--dialog-shadow);
+}
+
+/* הדיאלוג עצמו מקבל פוקוס בפתיחה רק כדי להעביר אליו את הקורא; אין צורך במסגרת סביב כולו */
+.ui-dialog:focus {
+  outline: none;
+}
+
+.ui-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--dialog-padding) var(--dialog-padding) var(--space-3);
+  padding-inline-end: var(--space-4);
+}
+
+.ui-dialog__title {
+  margin: 0;
+  padding-block-start: var(--space-2);
+  font-size: var(--text-xl);
+}
+
+.ui-dialog__body {
+  flex: 1;
+  overflow-y: auto;
+  padding-inline: var(--dialog-padding);
+}
+
+.ui-dialog__body > :first-child {
+  margin-block-start: 0;
+}
+
+.ui-dialog__body > :last-child {
+  margin-block-end: 0;
+}
+
+.ui-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--dialog-padding) var(--dialog-padding);
+}
+
+/* ===== כפתור X ===== */
+.ui-dialog__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.ui-dialog__close:hover {
+  background: var(--dialog-close-bg-hover);
+}
+
+.ui-dialog__close-icon {
+  position: relative;
+  width: var(--dialog-close-icon-size);
+  height: var(--dialog-close-icon-size);
+}
+
+.ui-dialog__close-icon::before,
+.ui-dialog__close-icon::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(50% - var(--dialog-close-icon-line) / 2);
+  inset-inline-start: 0;
+  width: 100%;
+  height: var(--dialog-close-icon-line);
+  border-radius: var(--dialog-close-icon-line);
+  background: var(--dialog-close-icon);
+}
+
+.ui-dialog__close-icon::before {
+  transform: rotate(45deg);
+}
+
+.ui-dialog__close-icon::after {
+  transform: rotate(-45deg);
+}
+
+/* ===== מסכים צרים ===== */
+@media (max-width: 480px) {
+  .ui-dialog {
+    --dialog-padding: var(--space-5);
+  }
+
+  .ui-dialog__actions > * {
+    flex: 1 1 auto;
+  }
+}

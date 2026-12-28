@@ -1,0 +1,83 @@
+/*
+ * הודעה בסגנון "כרטיסיית תיוק": ריבוע סמל בצד ההתחלה, רקע בגוון הסוג,
+ * גבול בצבע הסוג (גם צבע הכותרת), וצל הדפסה חד בגוון הסוג.
+ */
+
+.ui-alert {
+  --_bg: var(--alert-info-bg);
+  --_border: var(--alert-info-border);
+  --_icon: var(--alert-info-icon);
+  --_shadow: var(--alert-info-shadow);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--alert-border-size) solid var(--_border);
+  border-radius: var(--alert-radius);
+  background: var(--_bg);
+  box-shadow: var(--_shadow);
+  color: var(--alert-text);
+  text-align: start;
+}
+
+.ui-alert--success {
+  --_bg: var(--alert-success-bg);
+  --_border: var(--alert-success-border);
+  --_icon: var(--alert-success-icon);
+  --_shadow: var(--alert-success-shadow);
+}
+
+.ui-alert--warning {
+  --_bg: var(--alert-warning-bg);
+  --_border: var(--alert-warning-border);
+  --_icon: var(--alert-warning-icon);
+  --_shadow: var(--alert-warning-shadow);
+}
+
+.ui-alert--error {
+  --_bg: var(--alert-error-bg);
+  --_border: var(--alert-error-border);
+  --_icon: var(--alert-error-icon);
+  --_shadow: var(--alert-error-shadow);
+}
+
+/* ריבוע הסמל: המשמעות כבר נמסרת דרך ה-role והטקסט, ולכן הוא מוסתר מקוראי מסך */
+.ui-alert__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--alert-icon-size);
+  height: var(--alert-icon-size);
+  border-radius: var(--alert-icon-radius);
+  background: var(--_icon);
+  color: var(--alert-icon-text);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ui-alert__content {
+  flex: 1 1 var(--alert-content-min-width);
+  min-width: 0;
+  /* מיישר את השורה הראשונה של הטקסט עם מרכז ריבוע הסמל */
+  padding-block-start: calc((var(--alert-icon-size) - 1lh) / 2);
+}
+
+.ui-alert__title {
+  margin: 0;
+  color: var(--_border);
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.ui-alert__message > * {
+  margin: 0;
+}
+
+.ui-alert__action {
+  flex-shrink: 0;
+  align-self: center;
+}

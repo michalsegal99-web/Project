@@ -1,0 +1,71 @@
+/* שדה טקסט: תווית מעל, השדה, ומתחתיו הסבר והודעת שגיאה */
+
+.ui-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-align: start;
+}
+
+.ui-text-field__label {
+  color: var(--field-label);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.ui-text-field__required {
+  margin-inline-start: var(--space-1);
+  color: var(--field-required-mark);
+}
+
+.ui-text-field__input {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--field-padding-block) var(--field-padding-inline);
+  border: var(--border-strong) solid var(--field-border);
+  border-radius: var(--field-radius);
+  background: var(--field-bg);
+  color: var(--field-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  transition: border-color var(--transition-fast);
+}
+
+.ui-text-field__input:hover {
+  border-color: var(--field-border-hover);
+}
+
+/* מסגרת החרדל מגיעה מ-:focus-visible הגלובלי; הגבול עצמו מקבל את צבע ה-primary */
+.ui-text-field__input:focus {
+  border-color: var(--field-border-focus);
+}
+
+.ui-text-field__input:disabled {
+  opacity: var(--field-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.ui-text-field__input:disabled:hover {
+  border-color: var(--field-border);
+}
+
+.ui-text-field--error .ui-text-field__input,
+.ui-text-field--error .ui-text-field__input:hover,
+.ui-text-field--error .ui-text-field__input:focus {
+  border-color: var(--field-border-error);
+}
+
+.ui-text-field__hint,
+.ui-text-field__error {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.ui-text-field__hint {
+  color: var(--field-hint);
+}
+
+.ui-text-field__error {
+  color: var(--field-error-text);
+  font-weight: 500;
+}

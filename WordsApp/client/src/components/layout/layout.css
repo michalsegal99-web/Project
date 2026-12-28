@@ -27,6 +27,7 @@
   inset-inline-start: var(--space-4);
   z-index: var(--z-skip-link);
   padding: var(--space-2) var(--space-4);
+  border: var(--border-strong) solid var(--skip-link-border);
   border-radius: var(--radius-md);
   background: var(--skip-link-bg);
   color: var(--skip-link-text);
@@ -45,8 +46,7 @@
   inset-block-start: 0;
   z-index: var(--z-header);
   background: var(--header-bg);
-  border-block-end: var(--border-thin) solid var(--header-border);
-  box-shadow: var(--header-ledge);
+  border-block-end: var(--header-border-size) solid var(--header-border);
   color: var(--header-text);
 }
 
@@ -209,8 +209,7 @@
     inset-inline: 0;
     padding: var(--space-2) var(--layout-gutter) var(--space-4);
     background: var(--nav-panel-bg);
-    border-block-end: var(--border-thin) solid var(--header-border);
-    box-shadow: var(--header-ledge);
+    border-block-end: var(--header-border-size) solid var(--header-border);
   }
 
   .app-header__nav--open {

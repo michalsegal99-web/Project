@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { apiRequest } from '../services/api';
 import styles from '../styles/demoStyles';
+import { Alert, Button, TextField } from '../components/ui';
 
 // מסך כניסה / הרשמה (דוגמה מתבנית הבסיס)
 function AuthPage({ onLogin }) {
@@ -9,6 +10,7 @@ function AuthPage({ onLogin }) {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async () => {
     if (!email || !password) {
@@ -19,6 +21,7 @@ function AuthPage({ onLogin }) {
 
     const endpoint = mode === 'login' ? '/api/login' : '/api/register';
 
+    setIsLoading(true);
     try {
       const data = await apiRequest(endpoint, { method: 'POST', body: { email, password } });
       setMessage(data.message);
@@ -29,6 +32,8 @@ function AuthPage({ onLogin }) {
     } catch (err) {
       setMessage(err.message);
       setIsError(true);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -44,55 +49,35 @@ function AuthPage({ onLogin }) {
           {mode === 'login' ? '🔐 כניסה' : '📝 הרשמה'}
         </h1>
 
-        <input
-          style={styles.input}
+        <TextField
+          label="כתובת מייל"
           type="email"
-          placeholder="כתובת מייל"
+          autoComplete="email"
+          required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <input
-          style={styles.input}
+        <TextField
+          label="סיסמה"
           type="password"
-          placeholder="סיסמה"
+          autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+          required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <button style={styles.button} onClick={handleSubmit}>
+        <Button fullWidth loading={isLoading} onClick={handleSubmit}>
           {mode === 'login' ? 'כניסה' : 'הרשמה'}
-        </button>
+        </Button>
 
-        {message && (
-          <p
-            style={{
-              color: isError ? 'var(--color-error)' : 'var(--color-success)',
-              textAlign: 'center',
-              marginTop: 12,
-            }}
-          >
-            {message}
-          </p>
-        )}
+        {message && <Alert variant={isError ? 'error' : 'success'}>{message}</Alert>}
 
         <p style={{ textAlign: 'center', marginTop: 16, color: 'var(--color-ink-muted)' }}>
           {mode === 'login' ? 'אין לך חשבון? ' : 'כבר רשום? '}
-          <button
-            type="button"
-            onClick={toggleMode}
-            style={{
-              background: 'none',
-              border: 'none',
-              padding: 0,
-              color: 'var(--color-primary)',
-              cursor: 'pointer',
-              textDecoration: 'underline',
-              fontSize: 'inherit',
-            }}
-          >
+          <Button variant="ghost" size="sm" onClick={toggleMode}>
             {mode === 'login' ? 'הירשם כאן' : 'כנס כאן'}
-          </button>
+          </Button>
         </p>
       </div>
     </div>
