@@ -10,7 +10,7 @@ import bcrypt
 load_dotenv()
 
 # יצירת אפליקציית FastAPI
-app = FastAPI()
+app = FastAPI(title="SpeechCare AI API")
 
 # הרשאת הלקוח (React) לדבר עם השרת — CORS
 app.add_middleware(
