@@ -1,0 +1,50 @@
+# Hosting on Render: a static site for React and a web service for FastAPI.
+# Setup guide: WordsApp/docs/hosting.md
+#
+# Auto-deploy is off on purpose: the GitHub Release workflow triggers the
+# deployments through Deploy Hooks. Turning it on would deploy every version twice.
+#
+# The two services point at each other by URL. If Render assigns a different
+# address than the ones below, update ALLOWED_ORIGINS and REACT_APP_SERVER_URL.
+services:
+  - type: web
+    name: speechcare-ai-server
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    rootDir: WordsApp/server
+    autoDeployTrigger: 'off' # deployed by .github/workflows/release.yml
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9 # same minor version as server/Dockerfile
+      - key: ALLOWED_ORIGINS
+        value: https://speechcare-ai-client.onrender.com
+      # Secrets: typed in the Render dashboard, never stored in git.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+
+  - type: web
+    name: speechcare-ai-client
+    runtime: static
+    branch: main
+    rootDir: WordsApp/client
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: NODE_VERSION
+        value: '20' # same version as client/Dockerfile
+      # Embedded in the bundle at build time: changing it requires a new deploy.
+      - key: REACT_APP_SERVER_URL
+        value: https://speechcare-ai-server.onrender.com
+    routes:
+      # React Router handles the paths, so /hello must also serve index.html.
+      - type: rewrite
+        source: /*
+        destination: /index.html

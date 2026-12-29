@@ -13,9 +13,15 @@ load_dotenv()
 app = FastAPI(title="SpeechCare AI API")
 
 # הרשאת הלקוח (React) לדבר עם השרת — CORS
+# הכתובות המורשות נלקחות מ-ALLOWED_ORIGINS (מופרדות בפסיק), ואחרת מהכתובת המקומית
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
