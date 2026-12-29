@@ -1,88 +1,89 @@
 import os
-from fastapi import FastAPI, HTTPException
+import logging
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from supabase import create_client, Client
 from dotenv import load_dotenv
 import bcrypt
 
-# טעינת משתני הסביבה מקובץ .env
-load_dotenv()
+from dal import UserRepository, DatabaseError
 
-# יצירת אפליקציית FastAPI
+load_dotenv()
+logging.basicConfig(level=logging.INFO)
+
 app = FastAPI(title="SpeechCare AI API")
 
 # הרשאת הלקוח (React) לדבר עם השרת — CORS
+# הכתובות המורשות נלקחות מ-ALLOWED_ORIGINS (מופרדות בפסיק), ואחרת מהכתובת המקומית
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# התחברות ל-Supabase
-supabase_url = os.getenv("SUPABASE_URL")
-supabase_key = os.getenv("SUPABASE_KEY")
-supabase: Client = create_client(supabase_url, supabase_key)
+
+@app.exception_handler(DatabaseError)
+async def database_exception_handler(request: Request, exc: DatabaseError):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "error": "DatabaseError",
+            "message": exc.message,
+            # api.js בלקוח מציג למשתמש את השדה detail
+            "detail": exc.message,
+        },
+    )
 
 
-# הגדרת מבנה הנתונים שמגיע מהלקוח
 class UserCredentials(BaseModel):
     email: str
     password: str
 
 
-# --- נקודת קצה: הרשמה ---
+def get_user_repo() -> UserRepository:
+    return UserRepository()
+
+
 @app.post("/api/register")
 def register(credentials: UserCredentials):
-    email = credentials.email
-    password = credentials.password
-
-    # בדיקה אם המשתמש כבר קיים
-    existing = supabase.table("users").select("id").eq("email", email).execute()
-    if existing.data:
+    repo = get_user_repo()
+    existing = repo.get_user_by_email(credentials.email)
+    if existing:
         raise HTTPException(status_code=400, detail="המייל כבר רשום במערכת")
 
-    # הצפנת הסיסמה לפני השמירה
-    password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+    password_hash = bcrypt.hashpw(
+        credentials.password.encode("utf-8"), bcrypt.gensalt()
+    ).decode("utf-8")
 
-    # שמירה בבסיס הנתונים
-    supabase.table("users").insert({
-        "email": email,
-        "password_hash": password_hash
-    }).execute()
-
+    repo.create_user(credentials.email, password_hash)
     return {"message": "ההרשמה הושלמה בהצלחה!"}
 
 
-# --- נקודת קצה: כניסה ---
 @app.post("/api/login")
 def login(credentials: UserCredentials):
-    email = credentials.email
-    password = credentials.password
-
-    # חיפוש המשתמש בבסיס הנתונים
-    result = supabase.table("users").select("*").eq("email", email).execute()
-
-    if not result.data:
+    repo = get_user_repo()
+    user = repo.get_user_by_email(credentials.email)
+    if not user:
         raise HTTPException(status_code=401, detail="מייל או סיסמה שגויים")
 
-    user = result.data[0]
-
-    # אימות הסיסמה מול הגרסה המוצפנת
     password_matches = bcrypt.checkpw(
-        password.encode("utf-8"),
-        user["password_hash"].encode("utf-8")
+        credentials.password.encode("utf-8"),
+        user["password_hash"].encode("utf-8"),
     )
-
     if not password_matches:
         raise HTTPException(status_code=401, detail="מייל או סיסמה שגויים")
 
-    return {"message": f"ברוך הבא, {email}!", "user_id": user["id"]}
+    return {"message": f"ברוך הבא, {credentials.email}!", "user_id": user["id"]}
 
 
-# נקודת קצה לבדיקה שהשרת עובד
 @app.get("/api/health")
 def health_check():
     supabase_configured = bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY"))
@@ -96,4 +97,3 @@ def health_check():
 @app.get("/api/hello/{name}")
 def hello(name: str):
     return {"message": "hello", "name": name}
-    
