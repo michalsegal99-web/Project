@@ -173,7 +173,7 @@ client-1  | You can now view auth-client in the browser.
 
 ### בדיקת השרת ישירות
 
-- http://localhost:8000/api/health — אמור להחזיר `{"status": "ok"}`
+- http://localhost:8000/api/health — אמור להחזיר `{"status": "ok", "environment": "development", "database_configured": true}`
 - http://localhost:8000/docs — ממשק אינטראקטיבי של FastAPI (Swagger) לבדיקת ה-API
 
 ### עצירה
