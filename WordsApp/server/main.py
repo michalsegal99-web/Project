@@ -37,6 +37,8 @@ async def database_exception_handler(request: Request, exc: DatabaseError):
         content={
             "error": "DatabaseError",
             "message": exc.message,
+            # api.js בלקוח מציג למשתמש את השדה detail
+            "detail": exc.message,
         },
     )
 
