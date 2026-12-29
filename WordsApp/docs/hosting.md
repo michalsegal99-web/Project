@@ -17,6 +17,12 @@
    > ⚠️ `SUPABASE_KEY` הוא מפתח סודי. מזינים אותו רק ב-Render, בשירות השרת, ולעולם לא בקוד או בשירות הלקוח.
 4. מאשרים את היצירה ומחכים ששני השירותים יעלו.
 5. משווים את הכתובות ש-Render נתן לטבלה למעלה. אם הן שונות, מעדכנים ב-`render.yaml` את `ALLOWED_ORIGINS` (כתובת הלקוח) ואת `REACT_APP_SERVER_URL` (כתובת השרת), וגם את הטבלה.
+6. מחברים את תהליך ה-Release של GitHub ל-Render. בלי השלב הזה גרסאות חדשות לא יעלו:
+   1. ב-Render, בכל אחד משני השירותים: **Settings → Deploy Hook**, ומעתיקים את הכתובת.
+   2. ב-GitHub: **Settings → Environments → production** (אם הסביבה לא קיימת, יוצרים אותה), ומוסיפים שני **Environment secrets**:
+      - `SERVER_DEPLOY_HOOK_URL`: הכתובת של `speechcare-ai-server`
+      - `CLIENT_DEPLOY_HOOK_URL`: הכתובת של `speechcare-ai-client`
+   > ⚠️ גם הכתובות האלה סודיות: מי שמחזיק בהן יכול להפעיל פריסה. לא שומרים אותן בקוד.
 
 ## בדיקה
 
@@ -26,7 +32,14 @@
 
 ## עדכון גרסה
 
-אחרי כל merge ל-`main`, Render מעלה גרסה חדשה רק אם ה-build ב-GitHub עבר. אם לא רצה אף בדיקה על הקומיט, לא תהיה פריסה.
+הפריסה מופעלת רק מ-GitHub, דרך [`release.yml`](../../.github/workflows/release.yml):
+
+1. עושים merge ל-`main`, וה-**Build** רץ.
+2. אם ה-Build עבר, ה-**Release** קורא לשני ה-Deploy Hooks, ו-Render מעלה את הגרסה החדשה.
+
+הפריסה האוטומטית של Render כבויה בכוונה (`autoDeployTrigger: 'off'` ב-`render.yaml`). אם מפעילים אותה, כל גרסה תיפרס פעמיים.
+
+פריסה חוזרת ידנית: ב-GitHub, **Actions → Build → Run workflow** על `main`.
 
 ## משתני סביבה
 
@@ -47,4 +60,5 @@
 |------|-------------|
 | `לא ניתן להתחבר לשרת` | השרת מתעורר (מחכים כדקה), או שאחת הכתובות ב-`render.yaml` לא נכונה |
 | שגיאת CORS בדפדפן | `ALLOWED_ORIGINS` לא זהה לכתובת הלקוח |
+| גרסה חדשה לא עלתה אחרי merge | ה-Build נכשל, או ששני ה-secrets של ה-Deploy Hooks לא הוגדרו. בודקים ב-GitHub, בלשונית **Actions** |
 | השרת לא עולה | `SUPABASE_URL` או `SUPABASE_KEY` חסרים או שגויים. בודקים ב-**Logs** של השירות |
