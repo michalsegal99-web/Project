@@ -21,6 +21,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9 # same minor version as server/Dockerfile
+      - key: APP_ENV
+        value: production
       - key: ALLOWED_ORIGINS
         value: https://speechcare-ai-client.onrender.com
       # Secrets: typed in the Render dashboard, never stored in git.

@@ -26,7 +26,7 @@
 
 ## בדיקה
 
-1. `https://speechcare-ai-server.onrender.com/api/health` מחזיר `{"status":"ok"}`.
+1. `https://speechcare-ai-server.onrender.com/api/health` מחזיר `{"status": "ok", "environment": "production", "database_configured": true}`.
 2. באתר הלקוח: הרשמה וכניסה עובדות.
 3. רענון של הדף `/hello` מציג את האתר ולא שגיאת 404.
 
@@ -47,6 +47,7 @@
 |-------|-------|-------|
 | `SUPABASE_URL`, `SUPABASE_KEY` | שרת | חיבור לבסיס הנתונים. מוזנים ב-Render בלבד |
 | `ALLOWED_ORIGINS` | שרת | כתובות הלקוח שמורשות לפנות לשרת (CORS), מופרדות בפסיק. ברירת מחדל: `http://localhost:3000` |
+| `APP_ENV` | שרת | שם הסביבה שמוצג ב-`/api/health`. ברירת מחדל: `development` |
 | `REACT_APP_SERVER_URL` | לקוח | כתובת השרת. נכנסת לקוד בזמן ה-build, ולכן שינוי דורש פריסה מחדש |
 
 ## מגבלות התוכנית החינמית
